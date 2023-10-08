@@ -1,4 +1,4 @@
-# Datepicker
+динамічна властивість для правої панелі конструктора боту
 ![блоки вибору](https://github.com/LLC-Inboost/Documentation/blob/main/images/dynamicProperties/datePicker/selectionBocks.jpg?raw=true)
 ![інпут + блок вибору](https://github.com/LLC-Inboost/Documentation/blob/main/images/dynamicProperties/datePicker/input+date-timePicker.jpg)
 ![типи інпутів](https://github.com/LLC-Inboost/Documentation/blob/main/images/dynamicProperties/datePicker/inputs.jpg)
