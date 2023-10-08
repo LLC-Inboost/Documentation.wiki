@@ -1,1 +1,1 @@
-Welcome to the Documentation wiki!
+Опис функціоналу для розробників
