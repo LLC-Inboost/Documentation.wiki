@@ -105,9 +105,44 @@
 ![заголовки і плейсхолдери](https://github.com/LLC-Inboost/Documentation/blob/main/images/dynamicProperties/datePicker/titles.jpg)
 
 
-## enabledRange ### _in progress_
-задає дату і час в межах якого дати календарика клікабельні (не дає вибрати поза проміжком maxDate minDate) in progress
-формат або "2023-09-01T07:36" або "2023-09-01"
+## enabledRange ### _completed_
+задає проміжок дат в межах якого дати календарика клікабельні (не дає вибрати поза проміжком maxDate minDate) 
+ 
+Може приймати:  
+- дату у форматі "2023-10-17"
+- "any" будь-яка дата початку чи кінця
+- "now" сьогоднішня дата  
+
+
+Наприклад:  
+1. клікабельні дати від 2023-10-15 до 2023-10-19 включно  
+```
+enabledRange: {
+    minDate:"2023-10-15",
+    maxDate:"2023-10-19"
+}
+```
+2. клікабельні дати від теперішньої до 2023-10-19 включно  
+```
+enabledRange: {
+    minDate:"now",
+    maxDate:"2023-10-19"
+}
+```
+3. клікабельні дати всі від 2023-10-15 включно    
+```
+enabledRange: {
+    minDate:"2023-10-15",
+    maxDate:"any"
+}
+```
+4. клікабельні дати всі від сьогоднішньої
+```
+enabledRange: {
+    minDate:"now",
+    maxDate:"any"
+}
+```
 
 
 ## validation (maxDate minDate) ### _in progress_
