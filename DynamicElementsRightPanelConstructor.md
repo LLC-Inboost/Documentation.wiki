@@ -100,8 +100,13 @@ override: DynamicElementsOverride[]; // тут проперті яке буде 
 - Type: “Select” *обовязкове
 - SelectType: “single” | “multi” | "searchMulti" | "searchSingle" в залежності від цього типу будуть свг-шки в оціях або радіо або чекбокс *обовязкове і записуватись в проперті або один елемент або масив елементів
 - List: {label:string, value: any}[] список с опціями для селекту *обовязкове
-
-
+---
+### **Type RadiobuttonsList**
+- Caption: { lang: string; value: string } [] це опис 
+- Property: ключ від інтерфейсу ноди string *обовязкове
+- Type: “RadiobuttonsList” *обовязкове
+- List: {label:string, value: any}[] список с опціями *обовязкове
+---
 #### Приклад двух контейнерів с вложеними пропеті
 ```json
 {
