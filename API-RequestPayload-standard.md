@@ -2,10 +2,10 @@
 Describes request payload model with a JSON template for requests.
 
 _Key chapters:_
-* Pagination info
-* Filters
-* Sort
-* FilterSqlOperator
+* [Pagination info](https://github.com/LLC-Inboost/Documentation/wiki/API-RequestPayload-standard#pagination-info)
+* [Filters](https://github.com/LLC-Inboost/Documentation/wiki/API-RequestPayload-standard/#filters)
+* [Sort](https://github.com/LLC-Inboost/Documentation/wiki/API-RequestPayload-standard/#sort)
+* [Filter SQL operator](https://github.com/LLC-Inboost/Documentation/wiki/API-RequestPayload-standard/#filtersqloperator)
 
 ## Code model
 
