@@ -171,7 +171,8 @@ Examples:
 
 ## Filters
 Represents list of filter models that describes which type, property and operator we should use to filter data.
-_Important: Filters apply only by result-model properties, which requires applying EXACT property name. If result-model contains _
+
+_❗❗❗ Important ❗❗❗: Filters apply only by result-model properties, which requires applying EXACT property name. If result-model contains nested objects like operator in provided example, you should provide full path to the property._
 
 Code model:
 ```cs
@@ -209,8 +210,205 @@ Examples:
 
 Result model:
 ```json
+    {
+      "sessionUrl": "https://mhp.inboost.ai:5053/api/Chat/Session/1",
+      "isOperatorConnected": true,
+      "isChatRated": true,
+      "isMissedChat": false,
+      "sessionId": 1,
+      "dateInitiation": "2023-11-03T10:00:00",
+      "dateStartChat": "2023-11-03T10:10:00",
+      "dateClosedChat": "2023-11-03T10:30:00",
+      "user": {
+        "userName": "Ибрагим",
+        "lastName": null,
+        "userPhoneNumber": "380598166492"
+      },
+      "operator": {
+        "userName": "Taras",
+        "lastName": "Petlyura",
+        "userPhoneNumber": "380683801661"
+      },
+      "chatInfo": {
+        "operatorScore": 10,
+        "scoreTitle": "Задоволений",
+        "messagesCount": 100,
+        "userWaitingTime": 1221,
+        "durationTime": 0,
+        "averageOperatorAnswerTime": 10
+      },
+      "tags": null
+    }
 ```
 
+E.g. We want to filter by operator's userPhoneNumber:
 ```json
+    {
+      "property": "operator.UserPhoneNumber",
+      "opr": "Equals",
+      "filterValue": "380683801661"
+    }
+```
 
+***
+
+E.g. We want to filter by chat session Id:
+```json
+    {
+      "property": "sessionId",
+      "opr": "Equals",
+      "filterValue": "1"
+    }
+```
+
+***
+
+All these filters may be applied in 'filters' list:
+
+```json
+    "filters": [
+        {
+            "property": "sessionId",
+            "opr": "Equals",
+            "filterValue": "1"
+        },
+        {
+            "property": "operator.UserPhoneNumber",
+            "opr": "Equals",
+            "filterValue": "380683801661"
+        }
+    ],
+```
+
+## Sort
+Defines the sorting criteria for the data. Applies to all the available properties provided in result-model.
+
+Sorting has two types: **Ascending** ('Asc'), **Descending** ('Desc')
+
+Code model:
+```cs
+public class SortInfo
+{
+    [JsonConverter(typeof(StringEnumConverter))]
+    public TypeSortingEnum TypeSorting { get; set; }
+
+    [SwaggerSchema(
+        Title = "Column name",
+        Description = "The column by which the data should be sorted")]
+    public string ColumnName { get; set; }
+
+    public SortInfo()
+    {
+        
+    }
+    
+    public SortInfo(TypeSortingEnum typeSorting, string columnName)
+    {
+        TypeSorting = typeSorting;
+        ColumnName = columnName;
+    }
+}
+```
+
+Examples:
+
+Result model:
+```json
+    {
+      "sessionUrl": "https://mhp.inboost.ai:5053/api/Chat/Session/1",
+      "isOperatorConnected": true,
+      "isChatRated": true,
+      "isMissedChat": false,
+      "sessionId": 1,
+      "dateInitiation": "2023-11-03T10:00:00",
+      "dateStartChat": "2023-11-03T10:10:00",
+      "dateClosedChat": "2023-11-03T10:30:00",
+      "user": {
+        "userName": "Ибрагим",
+        "lastName": null,
+        "userPhoneNumber": "380598166492"
+      },
+      "operator": {
+        "userName": "Taras",
+        "lastName": "Petlyura",
+        "userPhoneNumber": "380683801661"
+      },
+      "chatInfo": {
+        "operatorScore": 10,
+        "scoreTitle": "Задоволений",
+        "messagesCount": 100,
+        "userWaitingTime": 1221,
+        "durationTime": 0,
+        "averageOperatorAnswerTime": 10
+      },
+      "tags": null
+    }
+```
+
+E.g. We want to sort by date closed chat:
+```json
+    "sort": {
+        "typeSorting": "Asc",
+        "columnName": "dateClosedChat"
+    }
+```
+
+***
+
+```json
+    "sort": {
+        "typeSorting": "Desc",
+        "columnName": "dateClosedChat"
+    }
+```
+
+## FilterSqlOperator
+Defines SQL filter union operator. Contains two types: **And**, **Or**
+
+E.g. Filters: 
+```json
+    "filters": [
+        {
+            "property": "sessionId",
+            "opr": "Equals",
+            "filterValue": "1"
+        },
+        {
+            "property": "operator.UserPhoneNumber",
+            "opr": "Equals",
+            "filterValue": "380683801661"
+        }
+    ],
+```
+
+***
+
+With **And**:
+```json
+    "filterSqlOperator": "And"
+```
+
+Would translate filter into:
+```
+sessionId == 1 && operator.UserPhoneNumber == '380683801661'
+```
+
+```sql
+WHERE SessionId = 1 AND operatorUserPhoneNumber = '380683801661'
+```
+
+***
+
+With **Or**:
+```json
+    "filterSqlOperator": "Or"
+```
+
+Would translate filter into:
+```
+sessionId == 1 || operator.UserPhoneNumber == '380683801661'
+```
+
+```sql
+WHERE SessionId = 1 OR operatorUserPhoneNumber = '380683801661'
 ```
