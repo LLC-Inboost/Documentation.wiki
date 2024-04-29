@@ -1,0 +1,216 @@
+# RequestPayload model
+Describes request payload model with a JSON template for requests.
+
+_Key chapters:_
+* Pagination info
+* Filters
+* Sort
+* FilterSqlOperator
+
+## Code model
+
+```cs
+public class RequestPayload
+{
+    [SwaggerSchema(
+        Title = "Multi-field search value",
+        Description = "Searching for entity that contains passed value in one of its fields")]
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public string? SearchString { get; set; } // I hope to be removed 😡
+    [SwaggerSchema(
+        Title = "Pagination",
+        Description = "Pagination settings for the data")]
+    public PaginationInfo? Pagination { get; set; }
+
+    [SwaggerSchema(
+        Title = "Filters",
+        Description = "Filters that can be applied to narrow down the data")]
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public List<FilterInfo>? Filters { get; set; }
+
+    [SwaggerSchema(
+        Title = "Sort",
+        Description = "Defines the sorting criteria for the data")]
+    public SortInfo? Sort { get; set; }
+
+    [SwaggerSchema(
+               Title = "FilterSqlOperator",
+                      Description = "Defines the operator for combining filters in SQL query")]
+    public FilterSqlOperatorEnum FilterSqlOperator { get; set; } = FilterSqlOperatorEnum.And;
+}
+```
+
+## JSON template
+
+```json
+{
+  "pagination": {
+    "typePagination": "InfiniteScroll",
+    "offset": 0,
+    "limit": 30
+  },
+  "filters": [
+  ],
+  "sort": {
+    "typeSorting": "Desc",
+    "columnName": "PROPERTY_NAME_PLACEHOLDER"
+  },
+  "filterSqlOperator": "And"
+}
+```
+
+
+# Key properties walkthrough
+
+## Pagination info
+Represents pagination info with two types of paging: **InfiniteScroll, Regular**
+
+**Regular**: Represents paged-base paging where CurrentPage represents current page, and MaxPerPage represents how many elements would be displayed per page.
+
+**InfiniteScroll**: Represents list-based paging where Offset is count of elements to skip, and Limit is total count that would be taken.
+
+Code model:
+
+```cs
+public class PaginationInfo
+{
+    private int? _offset;
+    private int? _limit;
+    private int? _maxPerPage;
+
+    [JsonConverter(typeof(StringEnumConverter))]
+    public TypePaginationEnum TypePagination { get; set; }
+
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    [SwaggerSchema(
+        Title = "Current page",
+        Description = "The current page number of the paginated data. Regular type only.")]
+    public int? CurrentPage { get; set; } = 1;
+
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    [SwaggerSchema(
+        Title = "Maximum items per page",
+        Description = "The maximum number of items per page for pagination. Regular type only.")]
+    public int? MaxPerPage
+    {
+        get => _maxPerPage is not 0 || _maxPerPage is not null ? _maxPerPage : _limit;
+        set => _maxPerPage = value;
+    }
+
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    [SwaggerSchema(
+            Title = "Offset",
+            Description = "The offset from which to start fetching data. InfiniteScroll type only.")]
+    public int? Offset
+    {
+        get
+        {
+            if (_maxPerPage == 0 || _maxPerPage == null)
+            {
+                if (_limit != null && _offset == null)
+                {
+                    _offset = 0;
+                }
+                return _offset;
+            }
+            else
+            {
+                var pageNumber = CurrentPage < 1 ? 1 : CurrentPage;
+                var offset = (pageNumber - 1) * MaxPerPage;
+                return offset;
+            }
+        }
+        set => _offset = value;
+    }
+
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    [SwaggerSchema(
+        Title = "Limit",
+        Description = "The limit on the number of items to fetch. InfiniteScroll type only.")]
+    public int? Limit
+    {
+        get
+        {
+            if (MaxPerPage == 0 || MaxPerPage == null)
+            {
+                if (_limit == null && _offset != null)
+                {
+                    _limit = 100;
+                }
+                return _limit;
+            }
+            else
+            {
+                return MaxPerPage;
+            }
+        }
+        set => _limit = value;
+    }
+}
+```
+
+Examples:
+
+```json
+    "pagination": {
+        "typePagination": "InfiniteScroll",
+        "offset": 0,
+        "limit": 100
+    },
+```
+
+***
+
+```json
+    "pagination": {
+        "typePagination": "Regular",
+        "currentPage": 0,
+        "maxPerPage": 50
+    }
+```
+
+## Filters
+Represents list of filter models that describes which type, property and operator we should use to filter data.
+_Important: Filters apply only by result-model properties, which requires applying EXACT property name. If result-model contains _
+
+Code model:
+```cs
+public class FilterInfo
+{
+    [SwaggerSchema(
+        Title = "Property or column name",
+        Description = "Property or column that you need to filter, for example: \"CreatedAt\"")]
+    public string Property { get; set; }
+
+    [JsonProperty("opr")]
+    [JsonConverter(typeof(StringEnumConverter))]
+    public FilterOperatorEnum Operator { get; set; }
+
+    [SwaggerSchema(
+        Title = "Filter value",
+        Description = "The value used for filtering data, for example: \"2023-12-15\"")]
+    public object FilterValue { get; set; }
+
+    public FilterInfo()
+    {
+        
+    }
+
+    public FilterInfo(string property, FilterOperatorEnum operatorEnum, object filterValue)
+    {
+        Property = property;
+        Operator = operatorEnum;
+        FilterValue = filterValue;
+    }
+}
+```
+
+Examples:
+
+Result model:
+```json
+```
+
+```json
+
+```
