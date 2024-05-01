@@ -1,6 +1,10 @@
 # RequestPayload model
 Describes request payload model with a JSON template for requests.
 
+_❗❗❗ Important ❗❗❗: Filters and sorting apply only by result-model properties, which requires applying EXACT property name. If result-model contains nested objects like operator in provided example, you should provide full path to the property._
+
+e.g. There is nested property UserName in User. We should provide User.UserName (FULL PATH) to the property.
+
 _Key chapters:_
 * [Pagination info](https://github.com/LLC-Inboost/Documentation/wiki/API-RequestPayload-standard#pagination-info)
 * [Filters](https://github.com/LLC-Inboost/Documentation/wiki/API-RequestPayload-standard/#filters)
@@ -171,8 +175,6 @@ Examples:
 
 ## Filters
 Represents list of filter models that describes which type, property and operator we should use to filter data.
-
-_❗❗❗ Important ❗❗❗: Filters apply only by result-model properties, which requires applying EXACT property name. If result-model contains nested objects like operator in provided example, you should provide full path to the property._
 
 Code model:
 ```cs
