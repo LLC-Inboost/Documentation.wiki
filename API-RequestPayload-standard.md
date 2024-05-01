@@ -364,6 +364,14 @@ E.g. We want to sort by date closed chat:
     }
 ```
 
+E.g. We want to sort by nested property name:
+```json
+    "sort": {
+        "typeSorting": "Asc",
+        "columnName": "user.UserName"
+    }
+```
+
 ## FilterSqlOperator
 Defines SQL filter union operator. Contains two types: **And**, **Or**
 
