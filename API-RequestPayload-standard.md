@@ -176,6 +176,15 @@ Examples:
 ## Filters
 Represents list of filter models that describes which type, property and operator we should use to filter data.
 
+❗❗❗ Important: For filter operators "IsNull" or "IsNotNull" - we shall pass OBJECT like nested or global
+f.e. If we want to check if operator is null in ChatSession - we pass
+```json
+{
+    "property": "operator",
+    "opr": "IsNull"
+}    
+```
+
 Code model:
 ```cs
 public class FilterInfo
